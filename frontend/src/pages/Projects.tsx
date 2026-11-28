@@ -6,6 +6,7 @@ import { Spinner } from '@/components/ui/spinner';
 import SegmentDialog from '@/components/SegmentDialog';
 import Cookies from 'js-cookie';
 import { Link } from 'react-router-dom';
+import ProjectDialog from '@/components/ProjectDialog';
 
 
 const Projects = () => {
@@ -45,12 +46,9 @@ const Projects = () => {
       <div className='flex items-center justify-center'>
         <div className='text-2xl font-medium text-neutral-100 '> Projects </div>
         <div className='ml-auto h-12 flex items-center justify-center'>
-          <button className= ' bg-[#e6f542]  text-neutral-900 w-33 pl-1 pr-2 py-2 font-medium text-sm rounded-full cursor-pointer hover:bg-[#e6f542] transition-colors duration-200'>
-            <div className='flex items-center justify-center gap-1'>
-              <Plus className='h-3.5 w-3.5'/>
-              <div>New Project</div>
-            </div>
-          </button>
+          
+          <ProjectDialog />
+          
         </div>
       </div>
 

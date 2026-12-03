@@ -1,22 +1,49 @@
-import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, ChevronsRight, CircleChevronRight, MoveUpRight, TrendingUp, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, ChevronDown, ChevronsRight, CircleChevronRight, Monitor, MoveUpRight, TrendingUp, Zap } from 'lucide-react'
 import Guardrails from '../assets/guardrails3.png'
 import Triggers from '../assets/Triggers.png'
 import Actions from '../assets/Actions2.png'
 import Environments from '../assets/Environments.png'
 import Segment from '../assets/Segments.png'
 import Variants from '../assets/Variants.png'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ComputerChartUpIcon } from '@hugeicons/core-free-icons'
 
 
 const Landing = () => {
   return (
-    <div className=' min-h-screen home-page'>
+    <div className=' min-h-screen home-page '>
+      {/* this div below needs to be sticked */}
+      <div className='h-20 flex items-center justify-between px-10 pt-5 pb-3 bg-neutral-50'>
+        <div className='text-3xl font-semibold flex bg-[#befc03] px-1'>
+          Catapul<div className=''>t.</div>
+        </div>
 
-      <div className='h-20'>
+        <div className='flex text-xl gap-8 font-medium '>
+          <div className='flex '>Platform <ChevronDown strokeWidth={1} size={20} className='mt-1.5'/> </div>
+          <div className='flex '>Solutions <ChevronDown strokeWidth={1} size={20} className='mt-1.5'/></div>
+          <div className='flex '>Documentation </div>
+          <div className='flex '>Github</div>
+        </div>
 
+        <div className='flex gap-3'>
+          <button className='text-black text- font-semibold border border-black rounded-full px-4.5 py-1.5 cursor-pointer'>
+              <div className='flex items-center gap-2'>
+                <div> Login </div>
+                <div>  </div>
+              </div>
+            </button>
+
+            <button className='text-black text- font-semibold bg-[#befc03] rounded-full px-4.5 py-1.5 cursor-pointer'>
+              <div className='flex items-center gap-2'>
+                <div> Sign Up </div>
+                <div> </div>
+              </div>
+            </button>
+        </div>
       </div>
 
-      <div className='px-5'>
-        <div className="h-120 bg-[#befc03] rounded-md  pt-20 pl-10">
+      <div className='mt-10'>
+        <div className="h-120 bg-[#befc03]   pt-20 px-20">
           <div className="max-w-3xl text-7xl font-semibold text-black">
             Your Runtime Control of Software
           </div>
@@ -81,7 +108,7 @@ const Landing = () => {
               <div className='mt-8'> Get Full Analytics </div>
 
               <div className='ml-auto bg-[#befc03] h-20 rounded-tr-lg rounded-bl-lg w-30 pl-8 pt-5'>
-                <TrendingUp className='h-10 w-10 ' strokeWidth={1} />
+                <Monitor className='h-9 w-9 ' strokeWidth={1} />
               </div>
             </div>
 

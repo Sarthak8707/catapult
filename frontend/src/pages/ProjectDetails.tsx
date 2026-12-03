@@ -65,10 +65,10 @@ const ProjectDetails = () => {
 
 
     return (
-        <div className='min-h-screen px-10 py-5 bg-neutral-900'>
+        <div className='min-h-screen py-5 bg-neutral-900 '>
 
 
-            <div className='flex mb-5'>
+            <div className='flex mb-5 px-10'>
                 <div className=' border-amber-950 ml-0'>
                     <div>
                         <div className='text-2xl font-medium text-neutral-100'> Checkout Service </div>
@@ -81,7 +81,7 @@ const ProjectDetails = () => {
             <Separator className="my-2 bg-neutral-800" />
 
 
-            <div className=' mt-10 flex gap-5  min-h-screen'>
+            <div className=' mt-10 flex gap-5 px-10 min-h-screen'>
 
                 {/* Flags */}
 
@@ -104,7 +104,7 @@ const ProjectDetails = () => {
                                 value={search}
                                 onChange={handleSearch}
                                 placeholder="Search flag by name, key or description..."
-                                className="h-8 w-120 rounded-sm border pl-8 text-sm text-neutral-100 border-neutral-800"
+                                className="h-8 w-120 rounded-xs border pl-8 text-sm text-neutral-100 border-neutral-800"
                             />
                         </div>
                     </div>

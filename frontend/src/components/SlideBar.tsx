@@ -3,6 +3,10 @@ import { ArrowRight, ArrowRightLeft, CircleChevronRight, CircleUserRound, Flag, 
 import { Button } from "./ui/button";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Separator } from "./ui/separator";
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Add01Icon, ArrowDataTransferHorizontalFreeIcons, ArrowDataTransferHorizontalIcon, CellsIcon, ConnectIcon, GalleryHorizontalIcon, Grid2x2Icon, Home01Icon, LayerIcon, Layers01Icon, Mail02Icon, Queue01Icon, Search01Icon, ShieldCheck, ToggleRightIcon, UsersIcon, UsersRoundIcon } from "@hugeicons/core-free-icons"
+
+
 
 const SlideBar = () => {
   const location = useLocation();
@@ -11,16 +15,18 @@ const SlideBar = () => {
 
   return (
     <div className="w-60 min-h-screen border border-neutral-800 bg-neutral-900 text-gray-300">
-      <div className="h-170 pr-3 flex flex-col gap-2 mt-8 pl-4">
+      <div className="h-170 flex flex-col gap-2 mt-8 ">
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 pl-4 pr-3">
 
           <Link to={`projects/`}>
             <Button
               variant={(location.pathname === `/projects/` ? "secondary" : "ghost")}
               className="w-full justify-start rounded-sm"
             >
-              <div className="flex items-center justify-center gap-2"> <PanelsTopLeft /> Projects </div>
+              <div className="flex items-center justify-center gap-2"> <HugeiconsIcon icon = {CellsIcon} 
+              strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"
+               /> Projects </div>
             </Button>
           </Link>
 
@@ -29,7 +35,8 @@ const SlideBar = () => {
               variant={(location.pathname === `/projects/${projectID}` || location.pathname.startsWith(`/projects/${projectID}/flags`)) ? "secondary" : "ghost"}
               className="w-full justify-start rounded-sm"
             >
-              <div className="flex items-center justify-center gap-2"> <ToggleRight /> Flags </div>
+              <div className="flex items-center justify-center gap-2"> 
+                <HugeiconsIcon icon = {ToggleRightIcon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/> Flags </div>
             </Button>
           </Link>
 
@@ -42,7 +49,7 @@ const SlideBar = () => {
               }
               className="w-full justify-start rounded-sm"
             >
-              <Layers /> Segments
+              <HugeiconsIcon icon = {Queue01Icon} strokeWidth={2}  className="!w-4.5 !h-4.5 shrink-0"/> Segments
             </Button>
           </Link>
 
@@ -55,7 +62,7 @@ const SlideBar = () => {
               }
               className="w-full justify-start rounded-sm"
             >
-              <Shield /> Guardrails
+              <HugeiconsIcon icon={ShieldCheck} strokeWidth={2}  className="!w-4.5 !h-4.5 shrink-0"/> Guardrails
             </Button>
           </Link>
 
@@ -68,13 +75,14 @@ const SlideBar = () => {
               }
               className="w-full justify-start rounded-sm"
             >
-              <UsersRound /> Collaborate
+              <HugeiconsIcon icon={UsersRoundIcon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/> Collaborate
             </Button>
           </Link>
 
 
           <Button variant="ghost" className="w-full justify-start rounded-sm">
-            <div className="flex items-center justify-center gap-2"><ArrowRightLeft /> Activity </div>
+            <div className="flex items-center justify-center gap-2">
+              <HugeiconsIcon icon={ArrowDataTransferHorizontalIcon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/> Activity </div>
           </Button>
         </div>
 
@@ -82,7 +90,7 @@ const SlideBar = () => {
         <div className="mt-auto ">
           {/* <Separator className="bg-neutral-800" /> */}
 
-          <div className="flex flex-col gap-1 mb-1 mt-1.5">
+          <div className="flex flex-col gap-1 mb-1 mt-1.5 pl-4 pr-3">
 
             <div className="rounded-xs border border-neutral-800">
 
@@ -94,7 +102,9 @@ const SlideBar = () => {
                   }
                   className="w-full justify-start rounded-sm transition-colors duration-150"
                 >
-                  <div className="py-1 flex items-center gap-2 text-[#e6f542] "> <Unplug /> Connect </div>
+                  <div className="py-1 flex items-center gap-2 text-[#e6f542] "> 
+                    <HugeiconsIcon icon = {ConnectIcon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/>
+                     Connect </div>
                 </Button>
                 
               </Link>
@@ -109,7 +119,9 @@ const SlideBar = () => {
                   }
                   className="w-full justify-start rounded-sm"
                 >
-                  <div className="py-1 flex items-center gap-2"> <Mail /> Invitations </div>
+                  <div className="py-1 flex items-center gap-2"> 
+                    <HugeiconsIcon icon = {Mail02Icon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/>
+                     Invitations </div>
                 </Button>
               </Link>
             </div>
@@ -117,7 +129,7 @@ const SlideBar = () => {
           </div>
 
           <Separator className="bg-neutral-800" />
-          <div className=" flex items-center text-sm justify-between mt-2 rounded-xs px-2 py-1.5 mb-2">
+          <div className=" flex items-center text-sm justify-between mt-2 rounded-xs pl-6 pr-5 py-1.5 mb-2 ">
             <div className="flex items-center gap-1.5 text-gray-300 font-semibold"> <CircleUserRound strokeWidth={1.5} className="size-5 text-[#becf03]" /> {username} </div>
             <div className="text-black rounded-full px-2 bg-[#becf03] text-xs py-1 flex gap-1 items-center pl-3 cursor-pointer"> Logout <ArrowRight strokeWidth={1.5} className="size-3" /> </div>
           </div>

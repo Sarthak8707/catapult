@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import Cookies from 'js-cookie';
 import { Spinner } from '@/components/ui/spinner';
 import { useNavigate } from 'react-router-dom';
+import { capitalizeFirst } from '@/utils';
 
 const Invitations = () => {
 
@@ -63,25 +64,25 @@ const Invitations = () => {
     const currentInvites = invitations.filter((invitation) => invitation.status == "pending")
 
     if (loading) return (
-        <div className='min-h-screen px-10 py-5 bg-white flex items-center justify-center gap-1 flex-col'>
-            <Spinner /> Loading...
+        <div className='min-h-screen px-10 py-5 bg-neutral-900 flex text-neutral-100 items-center justify-center gap-1 flex-col'>
+            <Spinner className = "bg-neutral-100 text-neutral-100"/> Loading
         </div>
     )
 
     return (
-        <div className='min-h-screen px-10 py-5 bg-white'>
+        <div className='min-h-screen px-10 py-5 bg-neutral-900'>
             <div className='flex items-center justify-center'>
-                <div className='text-2xl font-medium'> Invitations </div>
+                <div className='text-2xl font-medium text-neutral-100'> Invitations </div>
                 <div className='ml-auto flex gap-3'>
 
                 </div>
             </div>
 
-            <Separator className="my-2 mt-5" />
+            <Separator className="my-2 mt-5 bg-neutral-800" />
 
             <div className='flex flex-col items-center'>
                 <div className='mt-10 flex flex-col w-220 '>
-                    <div className='text-xl font-semibold mr-auto'>
+                    <div className='text-xl text-neutral-100 font-semibold mr-auto'>
                         Current Invitations
                     </div>
                     {/* <div className='text-gray-800 h-50 w-220 border border-gray-200 bg-zinc-50 rounded-md flex flex-col items-center justify-center mt-5'>
@@ -93,7 +94,7 @@ const Invitations = () => {
                     </div> */}
 
                     <div>
-                        {currentInvites.length == 0 ? <div className='h-30 border mt-5 rounded-md flex items-center justify-center text-sm text-gray-600'> No invitations yet </div> : <div>
+                        {currentInvites.length == 0 ? <div className='h-30 border mt-5 rounded-md flex items-center justify-center  text-neutral-400'> No invitations yet </div> : <div>
                             {currentInvites
                                 .map((invitation, idx) => (
                                     <>
@@ -126,15 +127,16 @@ const Invitations = () => {
                 </div>
 
                 <div className='w-220 mt-10 flex flex-col'>
-                    <div className='text-xl font-semibold mr-auto'>
+                    <div className='text-xl text-neutral-100 font-semibold mr-auto'>
                         Past Invitations
                     </div>
                     <div>
-                        {pastInvites.length == 0 ? <div className='h-30 border mt-5 rounded-md flex items-center justify-center text-sm text-gray-600'> No invitations yet </div> : <div>
+                        {pastInvites.length == 0 ? <div className='h-30 border mt-5 rounded-md flex items-center justify-center text-sm text-gray-600'> No invitations yet </div> : 
+                        <div className='border border-neutral-800 mt-5 flex flex-col gap-3 py-4 px-3'>
                             {pastInvites
                                 .map((invitation, idx) => (
-                                    <>
-                                        <div className='text-gray-800 h-20 w-220 border border-gray-200 rounded-sm flex items-center mt-5 pl-10 pr-10'>
+                                    <div>
+                                        <div className='text-neutral-100 h-12 bg-neutral-800/40 rounded-sm flex items-center pl-10 pr-10'>
                                             <div className='flex'>
                                                 <div className='w-50'> {invitation.projectName}  </div>
                                                 <div className='w-20'> {invitation.invitedBy} </div>
@@ -142,10 +144,10 @@ const Invitations = () => {
                                             </div>
 
                                             <div className='ml-auto flex gap-3'>
-                                                <div> {invitation.status} </div>
+                                                <div> {capitalizeFirst(invitation.status)} </div>
                                             </div>
                                         </div>
-                                    </>
+                                    </div>
                                 ))}
                         </div>}
                     </div>

@@ -14,6 +14,7 @@ import { EllipsisVertical, Search, SquareArrowRightExit } from 'lucide-react';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
 import MemberDialog from '@/components/MemberDialog';
+import { capitalizeFirst } from '@/utils';
 
 const Members = () => {
 
@@ -52,12 +53,17 @@ const Members = () => {
   }, [])
 
   return (
-    <div className='min-h-screen px-10 py-5 bg-white'>
+    <div className='min-h-screen px-10 py-5 bg-neutral-900'>
       <div className='flex items-center justify-center'>
-        <div className='text-2xl font-medium'> Collaborate </div>
+        <div className='text-2xl font-medium text-neutral-100'> Collaborate </div>
         <div className='ml-auto flex gap-3'>
-          <button className=' px-3 py-2 text-foreground hover:bg-gray-100 transition-colors duration-200 text-sm rounded-sm font-medium cursor-pointer flex gap-1 items-center'> <SquareArrowRightExit className='h-3 w-3' /> <div>Export</div> </button>
-          <MemberDialog/>
+          <button className='py-3 px-3 h-fit leading-none text-neutral-100 hover:bg-neutral-800 transition-colors duration-200 text-sm rounded-full font-medium cursor-pointer border border-neutral-800'>
+            <div className='flex items-center gap-1'>
+              <SquareArrowRightExit className='h-3 w-3' /> <div>Export</div>
+            </div>
+          </button>
+          
+          <MemberDialog />
         </div>
       </div>
 
@@ -77,7 +83,7 @@ const Members = () => {
                 value=""
                 onChange={() => { }}
                 placeholder="Search segment by name, key or description..."
-                className="h-8 w-120 bg-gray-50 rounded-sm border pl-8 text-sm"
+                className="h-8 w-120 rounded-sm border pl-8 text-sm border-neutral-800 text-neutral-100"
               />
             </div>
           </div>
@@ -103,7 +109,7 @@ const Members = () => {
                       <TableCell className="">
                         {new Date(member.joinedAt).toLocaleDateString()}
                       </TableCell>
-                      <TableCell> <button className='cursor-pointer text-gray-800'><EllipsisVertical className='size-4' /></button> </TableCell>
+                      <TableCell> <button className='cursor-pointer text-neutral-100'><EllipsisVertical className='size-4' /></button> </TableCell>
                     </TableRow>
 
                   ))}
@@ -119,32 +125,38 @@ const Members = () => {
 
 
         <TabsPanel value="val-2">
-          <div className='text-gray-600 h-8 w-220 text-sm font-medium rounded-sm flex items-center mt-5 pl-10 pr-10'>
-                <div className='flex'>
-                  <div className='w-50'> Invitee </div>
-                  <div className='w-20'> Invited by </div>
-                  
-                </div>
 
-                <div className='ml-auto flex gap-3'>
-                  <div> Status </div>
-                </div>
-              </div>
-          {invitations.map((invitation, idx) => (
-            <div>
-              <div className='text-gray-800 text-sm h-20 w-220 border border-gray-200 rounded-sm flex items-center mt-5 pl-10 pr-10'>
-                <div className='flex'>
-                  <div className='w-50'> {invitation.invitedUser}  </div>
-                  <div className='w-20'> {invitation.invitedBy} </div>
-                  
-                </div>
 
-                <div className='ml-auto flex gap-3'>
-                  <div> {invitation.status} </div>
-                </div>
-              </div>
+          {loading ? <div className='flex items-center justify-center h-100 w-220'> <Spinner /> </div> : <div>
+            <div className=' border-red-300  mt-10'>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Invitee</TableHead>
+                    <TableHead>Invited by</TableHead>
+                    <TableHead className="">Status</TableHead>
+                    <TableHead>Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody className='text-foreground'>
+
+                  {invitations.map((invitation, idx) => (
+
+                    <TableRow>
+                      <TableCell className=""> {invitation.invitedUser} </TableCell>
+                      <TableCell> {invitation.invitedBy} </TableCell>
+                      <TableCell className="">
+                        {capitalizeFirst(invitation.status)}
+                      </TableCell>
+                      <TableCell> <button className='cursor-pointer text-neutral-100'><EllipsisVertical className='size-4' /></button> </TableCell>
+                    </TableRow>
+
+                  ))}
+
+                </TableBody>
+              </Table>
             </div>
-          ))}
+          </div>}
         </TabsPanel>
       </Tabs>
 

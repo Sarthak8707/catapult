@@ -5,6 +5,8 @@ import Actions from '../assets/Actions2.png'
 import Environments from '../assets/Environments.png'
 import Segment from '../assets/Segments.png'
 import Variants from '../assets/Variants.png'
+import og4 from '../assets/og 4.png';
+import og5 from '../assets/og5.png'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ComputerChartUpIcon } from '@hugeicons/core-free-icons'
 
@@ -14,58 +16,61 @@ const Landing = () => {
     <div className=' min-h-screen home-page '>
       {/* this div below needs to be sticked */}
       <div className='h-20 flex items-center justify-between px-10 pt-5 pb-3 bg-neutral-50'>
-        <div className='text-3xl font-semibold flex bg-[#befc03] px-1'>
+        <div className='text-3xl font-semibold flex  px-1'>
           Catapul<div className=''>t.</div>
         </div>
 
         <div className='flex text-xl gap-8 font-medium '>
-          <div className='flex '>Platform <ChevronDown strokeWidth={1} size={20} className='mt-1.5'/> </div>
-          <div className='flex '>Solutions <ChevronDown strokeWidth={1} size={20} className='mt-1.5'/></div>
+          <div className='flex '>Platform <ChevronDown strokeWidth={1} size={20} className='mt-1.5' /> </div>
+          <div className='flex '>Solutions <ChevronDown strokeWidth={1} size={20} className='mt-1.5' /></div>
           <div className='flex '>Documentation </div>
           <div className='flex '>Github</div>
         </div>
 
         <div className='flex gap-3'>
           <button className='text-black text- font-semibold border border-black rounded-full px-4.5 py-1.5 cursor-pointer'>
-              <div className='flex items-center gap-2'>
-                <div> Login </div>
-                <div>  </div>
-              </div>
-            </button>
+            <div className='flex items-center gap-2'>
+              <div> Login </div>
+              <div>  </div>
+            </div>
+          </button>
 
-            <button className='text-black text- font-semibold bg-[#befc03] rounded-full px-4.5 py-1.5 cursor-pointer'>
-              <div className='flex items-center gap-2'>
-                <div> Sign Up </div>
-                <div> </div>
-              </div>
-            </button>
+          <button className='text-black text- font-semibold bg-[#befc03] rounded-full px-4.5 py-1.5 cursor-pointer'>
+            <div className='flex items-center gap-2'>
+              <div> Sign Up </div>
+              <div> </div>
+            </div>
+          </button>
         </div>
       </div>
 
-      <div className='mt-10'>
-        <div className="h-120 bg-[#befc03]   pt-20 px-20">
-          <div className="max-w-3xl text-7xl font-semibold text-black">
-            Your Runtime Control of Software
-          </div>
+      <div className=''>
+        <div className="h-160 bg-[#befc03]   pt-20 px-20 flex flex-col justify-center">
 
-          <div className='max-w-3xl text-black text-xl mt-10 font'>
-            Feature flags to control the behaviour of your application at runtime with precision. Deploy and control
-            your features with precision and safety!
-          </div>
+          <div className=''>
+            <div className="max-w-3xl text-7xl font-semibold text-black">
+              Your Runtime Control of Software
+            </div>
 
-          <div className='mt-10 flex gap-5'>
-            <button className='text-white bg-black rounded-full px-6 py-2 cursor-pointer'>
-              <div className='flex items-center gap-2'>
-                <div> Get Started </div>
-                <div> <ArrowRight className='h-4 w-4' /> </div>
-              </div>
-            </button>
+            <div className='max-w-3xl text-black text-xl mt-10 font'>
+              Feature flags to control the behaviour of your application at runtime with precision. Deploy and control
+              your features with precision and safety!
+            </div>
 
-            <button className='text-black border border-black rounded-full px-6 py-2 cursor-pointer'>
-              <div className='flex items-center gap-2'>
-                <div> Read Docs </div>
-              </div>
-            </button>
+            <div className='mt-10 flex gap-5'>
+              <button className='text-white bg-black rounded-full px-6 py-2 cursor-pointer'>
+                <div className='flex items-center gap-2'>
+                  <div> Get Started </div>
+                  <div> <ArrowRight className='h-4 w-4' /> </div>
+                </div>
+              </button>
+
+              <button className='text-black border border-black rounded-full px-6 py-2 cursor-pointer'>
+                <div className='flex items-center gap-2'>
+                  <div> Read Docs </div>
+                </div>
+              </button>
+            </div>
           </div>
 
         </div>
@@ -157,7 +162,7 @@ const Landing = () => {
 
             <div className="h-150 bg-black text-neutral-100 border border-neutral-800 rounded-sm w-100 pt-5">
               <img
-                src={Guardrails}
+                src={og5}
                 alt="Guardrails dashboard"
                 className="w-95 h-auto object-contain mx-2"
               />
@@ -181,9 +186,9 @@ const Landing = () => {
 
             <div className="h-150 bg-black text-neutral-100 border border-neutral-800 rounded-sm w-100 pt-5">
               <img
-                src={Triggers}
+                src={og4}
                 alt="Guardrails dashboard"
-                className="w-95 h-auto object-contain mx-2"
+                className="w-95 h-auto object-contain mx-3"
               />
 
               <div className="text-2xl text-neutral-100 font-semibold mt-25 mx-5">
@@ -205,9 +210,9 @@ const Landing = () => {
 
             <div className="h-150 bg-black text-neutral-100 border border-neutral-800 rounded-sm w-100 pt-5">
               <img
-                src={Actions}
+                src={og5}
                 alt="Guardrails dashboard"
-                className="w-87 h-auto object-contain mx-5"
+                className="w-95 h-auto object-contain mx-2"
               />
 
               <div className="text-2xl text-neutral-100 font-semibold mt-25 mx-5">

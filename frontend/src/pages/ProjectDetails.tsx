@@ -3,10 +3,12 @@ import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
 import { Switch } from '@/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { usePreferenceStore } from '@/store/userPreferences';
 import axios from 'axios';
 import Cookies from 'js-cookie';
 import { ArrowRight, ChevronRight, CircleCheckIcon, Dot, EllipsisVertical, Plus, PlusIcon, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import {useShallow} from "zustand/react/shallow"
 
 
 import { Link, useParams } from 'react-router-dom'
@@ -15,7 +17,16 @@ import { Link, useParams } from 'react-router-dom'
 const ProjectDetails = () => {
 
     const { projectID } = useParams();
+    const {globalProjectID, setGlobalProjectID} = usePreferenceStore(useShallow((state) => ({
+        globalProjectID: state.globalProjectID,
+        setGlobalProjectID: state.setGlobalProjectID
+    })));
+
     const id = Number(projectID);
+    setGlobalProjectID(id);
+    console.log("globalProjectID::", globalProjectID);
+
+    
     let token = Cookies.get("token")
     if (token == null) token = ""
 

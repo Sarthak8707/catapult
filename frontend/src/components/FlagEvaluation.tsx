@@ -27,7 +27,7 @@ const FlagEvaluation = ({ loading, devRules, setDevRules, devEnabled, stagRules,
 
                             <Tabs >
                                 <TabsList className="mb-5 ">
-                                    <TabsTab value="tab-1" className="w-40 data-active:text-neutral-900 ">Development</TabsTab>
+                                    <TabsTab value="tab-1" className="w-40 data-active:text-neutral-900">Development</TabsTab>
                                     <TabsTab value="tab-2" className="w-40 data-active:text-neutral-900">Staging</TabsTab>
                                 </TabsList>
 

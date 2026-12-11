@@ -5,6 +5,8 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { Separator } from "./ui/separator";
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Add01Icon, ArrowDataTransferHorizontalFreeIcons, ArrowDataTransferHorizontalIcon, CellsIcon, ConnectIcon, GalleryHorizontalIcon, Grid2x2Icon, Home01Icon, LayerIcon, Layers01Icon, Mail02Icon, Queue01Icon, Search01Icon, ShieldCheck, ToggleRightIcon, UsersIcon, UsersRoundIcon } from "@hugeicons/core-free-icons"
+import { usePreferenceStore } from "@/store/userPreferences";
+import { useShallow } from "zustand/react/shallow";
 
 
 
@@ -12,6 +14,10 @@ const SlideBar = () => {
   const location = useLocation();
   const username = window.localStorage.getItem("username");
   const { projectID } = useParams();
+
+  const {globalProjectID} = usePreferenceStore(useShallow((state) => ({
+    globalProjectID: state.globalProjectID
+  })));
 
   return (
     <div className="w-60 min-h-screen border border-neutral-800 bg-neutral-900 text-gray-300">
@@ -22,7 +28,7 @@ const SlideBar = () => {
           <Link to={`projects/`}>
             <Button
               variant={(location.pathname === `/projects/` ? "secondary" : "ghost")}
-              className="w-full justify-start rounded-sm"
+              className="w-full justify-start rounded-xs"
             >
               <div className="flex items-center justify-center gap-2"> <HugeiconsIcon icon = {CellsIcon} 
               strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"
@@ -30,57 +36,57 @@ const SlideBar = () => {
             </Button>
           </Link>
 
-          <Link to={`projects/${projectID}`}>
+          <Link to={`projects/${globalProjectID}`}>
             <Button
               variant={(location.pathname === `/projects/${projectID}` || location.pathname.startsWith(`/projects/${projectID}/flags`)) ? "secondary" : "ghost"}
-              className="w-full justify-start rounded-sm"
+              className="w-full justify-start rounded-xs"
             >
               <div className="flex items-center justify-center gap-2"> 
                 <HugeiconsIcon icon = {ToggleRightIcon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/> Flags </div>
             </Button>
           </Link>
 
-          <Link to={`projects/${projectID}/segments`}>
+          <Link to={`projects/${globalProjectID}/segments`}>
             <Button
               variant={
                 location.pathname.startsWith(`/projects/${projectID}/segments`)
                   ? "secondary"
                   : "ghost"
               }
-              className="w-full justify-start rounded-sm"
+              className="w-full justify-start rounded-xs"
             >
               <HugeiconsIcon icon = {Queue01Icon} strokeWidth={2}  className="!w-4.5 !h-4.5 shrink-0"/> Segments
             </Button>
           </Link>
 
-          <Link to={`/projects/${projectID}/guardrails`}>
+          <Link to={`/projects/${globalProjectID}/guardrails`}>
             <Button
               variant={
                 location.pathname === `/projects/${projectID}/guardrails`
                   ? "secondary"
                   : "ghost"
               }
-              className="w-full justify-start rounded-sm"
+              className="w-full justify-start rounded-xs"
             >
               <HugeiconsIcon icon={ShieldCheck} strokeWidth={2}  className="!w-4.5 !h-4.5 shrink-0"/> Guardrails
             </Button>
           </Link>
 
-          <Link to={`projects/${projectID}/members`}>
+          <Link to={`projects/${globalProjectID}/members`}>
             <Button
               variant={
                 location.pathname === `/projects/${projectID}/members`
                   ? "secondary"
                   : "ghost"
               }
-              className="w-full justify-start rounded-sm"
+              className="w-full justify-start rounded-xs"
             >
               <HugeiconsIcon icon={UsersRoundIcon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/> Collaborate
             </Button>
           </Link>
 
 
-          <Button variant="ghost" className="w-full justify-start rounded-sm">
+          <Button variant="ghost" className="w-full justify-start rounded-xs">
             <div className="flex items-center justify-center gap-2">
               <HugeiconsIcon icon={ArrowDataTransferHorizontalIcon} strokeWidth={2} className="!w-4.5 !h-4.5 shrink-0"/> Activity </div>
           </Button>

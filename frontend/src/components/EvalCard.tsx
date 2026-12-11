@@ -64,7 +64,7 @@ const EvalCard = ({ conditions, rollouts, segments, ruleID }: RuleType) => {
 
               {(index != conditions.conditions.length - 1) &&
 
-                (<div className='text-sm  bg-neutral-100 text-neutral-900 px-2 rounded-full font-semibold'>And</div>)
+                (<div className='text-sm   text-neutral-100 px-2 rounded-full border border-neutral-400'>And</div>)
 
               }
 

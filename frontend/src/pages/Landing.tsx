@@ -7,6 +7,8 @@ import Segment from '../assets/Segments.png'
 import Variants from '../assets/Variants.png'
 import og4 from '../assets/og 4.png';
 import og5 from '../assets/og5.png'
+import o3 from '../assets/o3.png'
+import o1 from '../assets/o1.png'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ComputerChartUpIcon } from '@hugeicons/core-free-icons'
 
@@ -15,7 +17,7 @@ const Landing = () => {
   return (
     <div className=' min-h-screen home-page '>
       {/* this div below needs to be sticked */}
-      <div className='h-20 flex items-center justify-between px-10 pt-5 pb-3 bg-neutral-50'>
+      <div className='h-20 flex items-center justify-between px-10 pt-5 pb-3 bg-white'>
         <div className='text-3xl font-semibold flex  px-1'>
           Catapul<div className=''>t.</div>
         </div>
@@ -44,8 +46,8 @@ const Landing = () => {
         </div>
       </div>
 
-      <div className=''>
-        <div className="h-160 bg-[#befc03]   pt-20 px-20 flex flex-col justify-center">
+      <div className='px-8 mt-5'>
+        <div className="h-160 bg-[#befc03]  rounded-lg pt-20 px-20 flex flex-col justify-center">
 
           <div className=''>
             <div className="max-w-3xl text-7xl font-semibold text-black">
@@ -135,54 +137,53 @@ const Landing = () => {
 
       </div>
 
-      <div className='mt-20 h-230 bg-black pt-10 relative overflow-hidden'>
 
-        {/* Dark Grid Lines Background */}
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            background: "#000000",
-            backgroundImage: `
-        linear-gradient(to right, rgba(75, 85, 99, 0.4) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(75, 85, 99, 0.4) 1px, transparent 1px)
-      `,
-            backgroundSize: "40px 40px",
-          }}
-        />
+      {/* Pattern Started */}
+
+
+      <div className='mt-20  bg-black pt-10 relative overflow-hidden'>
 
         {/* Your Content */}
         <div className='relative z-10'>
-          <div className='text-white text-5xl text-center font-medium mt-10'>
+          <div className='text-white text-4xl text-center font-medium mt-10'>
             In-built Guardrails according to your needs.
           </div>
 
-          <div className='pt-20 px-20 flex gap-20'>
+          <div className='pt-20 px-25 flex flex-col gap-20'>
 
-            {/* Keep all three of your existing cards here, unchanged */}
+            {/*  cards  */}
 
-            <div className="h-150 bg-black text-neutral-100 border border-neutral-800 rounded-sm w-100 pt-5">
-              <img
-                src={og5}
-                alt="Guardrails dashboard"
-                className="w-95 h-auto object-contain mx-2"
-              />
-
-              <div className="text-2xl text-neutral-100 font-semibold mt-25 mx-5">
-                Create Guardrail
-              </div>
-              <div className='mt-3 text-neutral-100 font-medium mx-5 '>
-                Create a new Guardrail corresponding to the feature flag you want.
+            <div className="flex items-center  bg-black text-neutral-100  border-neutral-800 rounded-sm  pt-5">
+              
+              <div>
+                <img
+                  src={o3}
+                  alt="Guardrails dashboard"
+                  className="w-160 h-auto object-contain mx-2 rounded-sm"
+                />
               </div>
 
-              <div className='mt-10 mx-5'>
-                <button className='text-neutral-100 border border-neutral-100 rounded-full px-6 py-2 cursor-pointer'>
-                  <div className='flex items-center gap-2'>
-                    <div> View More </div>
-                    <div> <ArrowUpRight className='h-4.5 w-4.5' /> </div>
-                  </div>
-                </button>
-              </div>
+              {/* <div className=' ml-auto'>
+                <div className="text-2xl text-neutral-100 font-semibold mt-25 mx-5">
+                  Create Guardrail
+                </div>
+                <div className='mt-3 text-neutral-100 font-medium mx-5 '>
+                  Create a new Guardrail corresponding to the feature flag you want.
+                </div>
+
+                <div className='mt-10 mx-5'>
+                  <button className='text-neutral-100 border border-neutral-100 rounded-full px-6 py-2 cursor-pointer'>
+                    <div className='flex items-center gap-2'>
+                      <div> View More </div>
+                      <div> <ArrowUpRight className='h-4.5 w-4.5' /> </div>
+                    </div>
+                  </button>
+                </div>
+              </div> */}
+
             </div>
+
+            <div className='mt-50'></div>
 
             <div className="h-150 bg-black text-neutral-100 border border-neutral-800 rounded-sm w-100 pt-5">
               <img
@@ -236,6 +237,9 @@ const Landing = () => {
         </div>
 
       </div>
+
+
+      {/* Pattern Ends */}
 
       <div className='mt-20 h-100 '>
 
@@ -303,7 +307,7 @@ const Landing = () => {
 
         </div>
 
-        <div className='bg-[#befc03] h-80 mt-20 flex flex-col justify-center pl-35'>
+        <div className='bg-[#befc03] h-80 mt-20 mx-8 rounded-lg mb-15 flex flex-col justify-center pl-35'>
           <div className='text-4xl font-medium max-w-2xl  '>
             Make Feature control feel impossibly easy, with Catapult.
           </div>

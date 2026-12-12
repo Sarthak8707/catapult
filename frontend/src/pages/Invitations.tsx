@@ -64,14 +64,14 @@ const Invitations = () => {
     const currentInvites = invitations.filter((invitation) => invitation.status == "pending")
 
     if (loading) return (
-        <div className='min-h-screen px-10 py-5 bg-neutral-900 flex text-neutral-100 items-center justify-center gap-1 flex-col'>
-            <Spinner className = "bg-neutral-100 text-neutral-100"/> Loading
+        <div className='min-h-screen px-10 py-5 bg-neutral-900 flex text-neutral-400 items-center justify-center gap-1 flex-col'>
+            <Spinner className = "text-neutral-400 w-5 h-5"/> 
         </div>
     )
 
     return (
-        <div className='min-h-screen px-10 py-5 bg-neutral-900'>
-            <div className='flex items-center justify-center'>
+        <div className='min-h-screen  py-5 bg-neutral-900'>
+            <div className='flex items-center justify-center px-10'>
                 <div className='text-2xl font-medium text-neutral-100'> Invitations </div>
                 <div className='ml-auto flex gap-3'>
 
@@ -80,9 +80,9 @@ const Invitations = () => {
 
             <Separator className="my-2 mt-5 bg-neutral-800" />
 
-            <div className='flex flex-col items-center'>
+            <div className='flex flex-col items-center px-10'>
                 <div className='mt-10 flex flex-col w-220 '>
-                    <div className='text-xl text-neutral-100 font-semibold mr-auto'>
+                    <div className='text-xl text-neutral-100 font-medium mr-auto'>
                         Current Invitations
                     </div>
                     {/* <div className='text-gray-800 h-50 w-220 border border-gray-200 bg-zinc-50 rounded-md flex flex-col items-center justify-center mt-5'>
@@ -94,7 +94,7 @@ const Invitations = () => {
                     </div> */}
 
                     <div>
-                        {currentInvites.length == 0 ? <div className='h-30 border mt-5 rounded-md flex items-center justify-center  text-neutral-400'> No invitations yet </div> : <div>
+                        {currentInvites.length == 0 ? <div className='h-15 border mt-5 rounded-md flex items-center justify-center  text-neutral-400'> No invitations yet </div> : <div>
                             {currentInvites
                                 .map((invitation, idx) => (
                                     <>
@@ -127,7 +127,7 @@ const Invitations = () => {
                 </div>
 
                 <div className='w-220 mt-10 flex flex-col'>
-                    <div className='text-xl text-neutral-100 font-semibold mr-auto'>
+                    <div className='text-xl text-neutral-100 font-medium mr-auto'>
                         Past Invitations
                     </div>
                     <div>

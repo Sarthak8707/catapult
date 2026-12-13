@@ -93,7 +93,7 @@ const EvalCard = ({ conditions, rollouts, segments, ruleID }: RuleType) => {
 
                       {(index != s.segmentData.conditions.length - 1) &&
 
-                        (<div className=' px-1.5 text-xs bg-neutral-100 text-neutral-900 rounded-full font-semibold'>And</div>)
+                        (<div className=' px-1.5 text-xs border border-neutral-400 text-neutral-100 rounded-full'>And</div>)
 
                       }
 
@@ -108,7 +108,7 @@ const EvalCard = ({ conditions, rollouts, segments, ruleID }: RuleType) => {
 
           <div className='flex flex-col items-center gap-2 mt-6 mb-5'>
 
-            <div className='text-sm  bg-neutral-100 text-neutral-900 px-2 rounded-full font-semibold'>Then</div>
+            <div className='text-sm  text-neutral-100 border border-neutral-400 px-2 rounded-full'>Then</div>
 
             <div className="w-170 flex items-center px-8 rounded-sm text-sm mt-3">
               <div className=" flex  py-4 border-red-400">

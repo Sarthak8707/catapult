@@ -24,7 +24,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
 
     const [reducingRollout, setReducingRollout] = useState(true);
     return (
-        <div className=' border-neutral-800 py-5 bg-neutral-900 text-neutral-100 '>
+        <div className=' border-neutral-800 py-5 bg-neutral-800/40 rounded-sm text-neutral-100 '>
             <div className='flex border-neutral-800 items-center justify-center pl-6 pr-6'>
                 <div className=' text-blue-500 rounded-full text-sm px-2.5  border-blue-500 '> {environmentName == "dev" ? <> <div className='flex items-center gap-2'> <CodeXml className='h-4 w-4' /> Development  </div>  </> : "Staging" } </div>
 
@@ -55,7 +55,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
                         </div>
 
                         <div className=' border-neutral-800 text-neutral-100 flex flex-col gap-2'>
-                            <div className='bg-neutral-800 rounded-md flex h-15 items-center pl-2 gap-9'>
+                            <div className='bg-neutral-800/40 rounded-md flex h-15 items-center pl-2 gap-9'>
                                 <Checkbox className='size-6 cursor-pointer' checked={triggers[0]?.enabled } />
                                 <div className='flex '>
                                     <div className=''> {triggers[0]?.metric} reaches</div>
@@ -64,7 +64,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
                                 </div>
                             </div>
                             {/* <div className=" h-[0.5px] w-full bg-border" /> */}
-                            <div className='flex bg-neutral-800 rounded-md h-15 items-center pl-2 gap-9'>
+                            <div className='flex bg-neutral-800/40 rounded-md h-15 items-center pl-2 gap-9'>
                                 <Checkbox className='size-6 cursor-pointer' />
                                 <div className='flex '>
                                     <div className=''> {triggers[1]?.metric} reaches</div>
@@ -73,7 +73,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
                                 </div>
                             </div>
                             {/* <div className=" h-[0.5px] w-full bg-border" /> */}
-                            <div className='flex bg-neutral-800 rounded-md h-15 items-center pl-2 gap-9'>
+                            <div className='flex bg-neutral-800/40 rounded-md h-15 items-center pl-2 gap-9'>
                                 <Checkbox className='size-6 cursor-pointer' />
                                 <div className='flex '>
                                     <div className=''> Traffic spikes upto </div>

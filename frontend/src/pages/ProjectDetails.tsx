@@ -120,7 +120,7 @@ const ProjectDetails = () => {
                         </div>
                     </div>
 
-                    {loading ? (<div className='h-100 flex items-center justify-center text-gray-800'> <div className='flex flex-col items-center gap-3'> <Spinner /> Loading Flags </div> </div>) :
+                    {loading ? (<div className='h-100 flex items-center justify-center text-neutral-400'> <div className='flex flex-col items-center'> <Spinner />  </div> </div>) :
                         (<>
                             <div className='mt-5 bg-white rounded-[6px]'>
                                 <Table>

@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { createGuardrailsService, updateGaurdrailsService } from "../services/guardrails.service";
+import { createGuardrailsService } from "../services/guardrails.service";
 
 type GuardrailType = {
     name: string,
@@ -13,31 +13,18 @@ type GuardrailType = {
 
 }
 
-export const createGuardrailController = async (req: Request, res: Response, next: NextFunction) => {
 
-    try{
-        const guardrail: GuardrailType = req.body.guardrail;
-
-        const data = await createGuardrailsService(guardrail);
-        res.status(201).json(data);
-    }
-    catch(err){
-        console.log(err);
-        next(err);
-    }
-
-}
 
 export const updateGuardrailController = async (req: Request, res: Response, next: NextFunction) => {
 
-    try{
-        const guardrail: GuardrailType = req.body.guardrail;
+    // try{
+    //     const guardrail: GuardrailType = req.body.guardrail;
 
-        const data = await updateGaurdrailsService(guardrail);
-        res.status(200).json(data);
-    }
-    catch(err){
-        console.log(err);
-        next(err);
-    }
+    //     const data = await updateGaurdrailsService(guardrail);
+    //     res.status(200).json(data);
+    // }
+    // catch(err){
+    //     console.log(err);
+    //     next(err);
+    // }
 }

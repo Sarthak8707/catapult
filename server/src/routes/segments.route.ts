@@ -3,8 +3,6 @@ import { getSegmentController, updateSegmentController } from "../controllers/se
 
 const router = express.Router();
 
-// Get all segments
-router.get("/", () => {});
 
 // Get info about a segment
 
@@ -14,6 +12,8 @@ router.get("/:id", getSegmentController);
 
 router.put("/:id", updateSegmentController);
 
-router.delete("/", () => {});
+// Delete a segment
+
+router.delete("/:id", () => {});
 
 export { router as segmentsRouter }

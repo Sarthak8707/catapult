@@ -68,7 +68,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
                                 <Checkbox className='size-6 cursor-pointer' />
                                 <div className='flex '>
                                     <div className=''> {triggers[1]?.metric} reaches</div>
-                                    <div className='ml-25'> {triggers[1]?.threshold}% </div>
+                                    <div className='ml-25'> {triggers[1]?.threshold || 0}ms </div>
                                     <div className='ml-45'> within {triggers[1]?.timeWindow} minutes </div>
                                 </div>
                             </div>

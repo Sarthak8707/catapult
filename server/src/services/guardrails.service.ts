@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 import { db } from "../db/client"
 import { guardrails, environmentFlagConfig, flags, guardrailTriggers, guardrailActions } from "../db/schema"
 
@@ -144,21 +144,44 @@ export const getFlagGuardrailsService = async (flagID: number) => {
 }
 
 
-// export const createGuardrailsService = async (input: GuardrailType) => {
+export const createGuardrailsService = async (name: string, description: string, flagID: number, environment: string) => {
     
-//     const data = await db.insert(automationActions).values({
-//         name: input.name,
-//         description: input.description,
-//         flagEnvironmentID: input.flagEnvironmentID,
-//         triggerMetric: input.triggerMetric,
-//         errorThreshold: input.errorThreshold,
-//         action: input.action,
-//         actionType: input.actionType
-//     })
+  const [env] = await db.select().from(environmentFlagConfig).where(
+    and(
+      eq(environmentFlagConfig.flagID, flagID),
+      eq(environmentFlagConfig.environment, environment)
+    )
+  )
 
-//     return data;
+  console.log("envFlagConfigID", env.id);
 
-// }
+  const [newGuardrail] = await db.insert(guardrails)
+    .values({name, description, envFlagConfigID: env.id})
+    .returning({id: guardrails.id});
+
+    // triggers
+
+  await db.insert(guardrailTriggers).values([
+    {
+    guardrailID: newGuardrail.id,
+    enabled: false,
+    metric: "error rate",
+    threshold: 10,
+    timeWindow: 30
+  },
+  {
+    guardrailID: newGuardrail.id,
+    enabled: false,
+    metric: "latency",
+    threshold: 10,
+    timeWindow: 30
+  }
+])
+
+  return {msg: "done"};
+    
+
+}
 
 
 // export const updateGaurdrailsService = async (input: GuardrailType) => {

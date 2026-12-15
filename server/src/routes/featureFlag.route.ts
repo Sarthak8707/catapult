@@ -1,5 +1,5 @@
 import express from "express";
-import { changeFlag, deleteFlagController, getFlagGuardrailsController, getFlagInfoController, getFlagSummaryController } from "../controllers/featureFlag.controller";
+import { changeFlag, createGuardrailController, deleteFlagController, getFlagGuardrailsController, getFlagInfoController, getFlagSummaryController } from "../controllers/featureFlag.controller";
 import { validate } from "../middlewares/validate.middleware";
 import { createNewFlagSchema, updateFlagSchema } from "../schema/flags.schema";
 import { authMiddleware } from "../middlewares/auth.middleware";
@@ -18,6 +18,10 @@ router.get("/:id/summary", getFlagSummaryController)
 // Get guardrails of a flag
 
 router.get("/:id/guardrails", getFlagGuardrailsController);
+
+// Create Guardrail of a flag
+
+router.post("/:id/guardrails", createGuardrailController);
 
 // Update a flag
 

@@ -256,7 +256,7 @@ const FlagDetails = () => {
                 </div>
             </div>
 
-            {/** this separator shooul be running from topo of screen to bottom and should be of fixed length */}
+            {/** this separator should be running from top of screen to bottom and should be of fixed length */}
 
             <Separator orientation='vertical' className="h-screen shrink-0 bg-neutral-800" />
 

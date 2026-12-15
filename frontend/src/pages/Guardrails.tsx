@@ -72,7 +72,7 @@ const Guardrails = () => {
                                 type="text"
                                 value=""
                                 placeholder="Search flag by name, key or description..."
-                                className="h-8 w-120 rounded-sm border border-neutral-800 bg-neutral-900 text-neutral-100 placeholder:text-neutral-500 pl-8 text-sm"
+                                className="h-8 w-120 rounded-xs border border-neutral-800 bg-neutral-900 text-neutral-100 placeholder:text-neutral-500 pl-8 text-sm"
                             />
                         </div>
                         <div className='ml-auto flex text-sm font-semibold items-center gap-5'>
@@ -144,7 +144,7 @@ const Guardrails = () => {
                                     <>
                                         <div className=' border-neutral-800 h-30 rounded-sm pl-5 flex'>
                                             <div className=' w-100'>
-                                                <div className='font-semibold text-neutral-100'>
+                                                <div className='font-medium text-neutral-100'>
                                                     {guardrail.name}
                                                 </div>
                                                 <div className=' text-neutral-400 mt-2 text-sm'>
@@ -156,13 +156,14 @@ const Guardrails = () => {
                                             </div>
 
                                             <div className='ml-10 pt-8 '>
-                                                <div className='text-sm text-neutral-400'>
-                                                    {guardrail.environment}
+                                                <div className='text-sm text-neutral-100'>
+                                                    {guardrail.environment == "dev" && "Development"}
+                                                    {guardrail.environment == "stag" && "Staging"}
                                                 </div>
                                                 <div className='mt-2'>
-                                                    <Badge size="lg"
-                                                     className={guardrail.status == "Kill Switch" ? "bg-red-950 text-red-300" : "bg-[#becf03] text-neutral-900 rounded-full px-1.5 "}
-                                                    >  {guardrail.status === "active" && <div className="font-medium">Active</div> } 
+                                                    <Badge 
+                                                     className=" text-neutral-300"
+                                                    >  {guardrail.status === "active" && <div className="font-medium text-xs">Active</div> } 
                                                        {guardrail.status === "stale" && <>Stale</> } 
                                                       </Badge>
                                                 </div>

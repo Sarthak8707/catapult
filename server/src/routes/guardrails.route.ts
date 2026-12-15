@@ -1,12 +1,8 @@
 import express from "express";
-import { createGuardrailController, updateGuardrailController } from "../controllers/guardrails.controller";
+import { updateGuardrailController } from "../controllers/guardrails.controller";
 
 const router = express.Router();
 
-
-// Create new Guardrail
-
-router.post("/", createGuardrailController);
 
 // Update a Guardrail
 

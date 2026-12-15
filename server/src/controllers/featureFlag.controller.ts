@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { changeFlagService, createNewFlagService, deleteFlagService, getFlagInfoService, getFlagSummaryService, } from "../services/featureFlag.service";
-import { getFlagGuardrailsService } from "../services/guardrails.service";
+import { createGuardrailsService, getFlagGuardrailsService } from "../services/guardrails.service";
 
 
 // Get info about a certain flag
@@ -38,6 +38,22 @@ export const getFlagGuardrailsController = async (req: Request, res: Response, n
 
 }
 
+// Create a guardrail
+
+
+export const createGuardrailController = async (req: Request, res: Response, next: NextFunction) => {
+
+    try {
+        const flagID = Number(req.params.id);
+        const { name, description, environment } = req.body;
+        const result = await createGuardrailsService(name, description, flagID, environment);
+        res.status(200).json(result);
+    }
+    catch (err) {
+        console.log(err);
+        next(err);
+    }
+}
 
 // Update a flag
 

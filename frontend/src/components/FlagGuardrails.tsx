@@ -55,11 +55,12 @@ const FlagGuardrails = ({ flagID }: { flagID: number }) => {
             <div className='mt-10'>
                 {guardrails?.map((envGuardrail, idx) => (
                 <>
-                <div className=''>
-
+                <div className='text-white'>
+                    {envGuardrail.environmentName}
                     <div> 
                         {envGuardrail?.guardrails?.map((guardrail) => (
                             <>
+                            {guardrail.triggers.length}
                             { guardrail.triggers.length > 0 && <GuardrailDetails 
                             environmentName={envGuardrail.environmentName}
                              triggers={guardrail.triggers} 

@@ -9,6 +9,7 @@ import og4 from '../assets/og 4.png';
 import og5 from '../assets/og5.png'
 import o3 from '../assets/o3.png'
 import o1 from '../assets/o1.png'
+import od from '../assets/od.png'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ComputerChartUpIcon } from '@hugeicons/core-free-icons'
 
@@ -154,7 +155,7 @@ const Landing = () => {
             {/*  cards  */}
 
             <div className="flex items-center  bg-black text-neutral-100  border-neutral-800 rounded-sm  pt-5">
-              
+
               <div>
                 <img
                   src={o3}
@@ -185,14 +186,16 @@ const Landing = () => {
 
             <div className='mt-50'></div>
 
-            <div className="h-150 bg-black text-neutral-100 border border-neutral-800 rounded-sm w-100 pt-5">
-              <img
-                src={og4}
-                alt="Guardrails dashboard"
-                className="w-95 h-auto object-contain mx-3"
-              />
+            <div className="h-150 bg-neutral-800/40 text-neutral-100  border-neutral-800 rounded-lg  pt-5">
+              <div>
+                <img
+                  src={od}
+                  alt="Guardrails dashboard"
+                  className="w-160 h-auto object-contain mx-3 rounded-sm"
+                />
+              </div>
 
-              <div className="text-2xl text-neutral-100 font-semibold mt-25 mx-5">
+              {/* <div className="text-2xl text-neutral-100 font-semibold mt-25 mx-5">
                 Define Triggers
               </div>
               <div className='mt-3 text-neutral-100 font-medium mx-5 '>
@@ -206,7 +209,7 @@ const Landing = () => {
                     <div> <ArrowUpRight className='h-4.5 w-4.5' /> </div>
                   </div>
                 </button>
-              </div>
+              </div> */}
             </div>
 
             <div className="h-150 bg-black text-neutral-100 border border-neutral-800 rounded-sm w-100 pt-5">

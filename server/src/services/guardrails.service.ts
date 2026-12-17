@@ -201,33 +201,35 @@ export const updateGaurdrailsService = async (guardrail: {
 
 }) => {
 
-  if(guardrail.updateTriggers){
+  if (guardrail.updateTriggers) {
 
-    await db.update(guardrailTriggers).set({enabled: 
-      sql`CASE 
+    await db.update(guardrailTriggers).set({
+      enabled:
+        sql`CASE 
       WHEN ${guardrailTriggers.metric} = "error rate" THEN ${guardrail.triggerEnabledValues.errorRate} 
       WHEN ${guardrailTriggers.metric} = "latency" THEN ${guardrail.triggerEnabledValues.latency} 
       END`
     })
-    .where(and(
-      inArray(guardrailTriggers.metric, ["error rate", "latency"]),
-      eq(guardrailTriggers.guardrailID, guardrail.guardrailID)
-    ))
+      .where(and(
+        inArray(guardrailTriggers.metric, ["error rate", "latency"]),
+        eq(guardrailTriggers.guardrailID, guardrail.guardrailID)
+      ))
   }
 
-  if(guardrail.updateActions){
-    
-    await db.update(guardrailActions).set({enabled: 
-      sql`CASE
+  if (guardrail.updateActions) {
+
+    await db.update(guardrailActions).set({
+      enabled:
+        sql`CASE
       WHEN ${guardrailActions.type} = "kill switch" THEN ${guardrail.actionEnabledValues.killSwitch} 
       END`
-     })
-     .where(and(
-      inArray(guardrailActions.type, ["kill switch"]),
-      eq(guardrailActions.guardrailID, guardrail.guardrailID)
-     ))
+    })
+      .where(and(
+        inArray(guardrailActions.type, ["kill switch"]),
+        eq(guardrailActions.guardrailID, guardrail.guardrailID)
+      ))
   }
 
-  return {msg: "updated"};
+  return { msg: "updated" };
 
 }

@@ -12,6 +12,7 @@ import o1 from '../assets/o1.png'
 import od from '../assets/od.png'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ComputerChartUpIcon } from '@hugeicons/core-free-icons'
+import mockup from '../assets/Feature flags · stacked product mockup.png'
 
 
 const Landing = () => {
@@ -158,7 +159,7 @@ const Landing = () => {
 
               <div>
                 <img
-                  src={o3}
+                  src={mockup}
                   alt="Guardrails dashboard"
                   className="w-160 h-auto object-contain mx-2 rounded-sm"
                 />

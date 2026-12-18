@@ -5,7 +5,7 @@ import React, { useState } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { CodeXml } from 'lucide-react'
 
-const GuardrailDetails = ({environmentName, triggers, actions }: {
+const GuardrailDetails = ({ environmentName, triggers, actions }: {
 
     environmentName: string,
 
@@ -14,7 +14,9 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
         enabled: boolean,
         threshold: any,
         timeWindow: number
-    }[], actions: {
+    }[],
+
+    actions: {
         type: string,
         enabled: boolean,
         config: any
@@ -26,7 +28,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
     return (
         <div className=' border-neutral-800 py-5 bg-neutral-800/40 rounded-sm text-neutral-100 '>
             <div className='flex border-neutral-800 items-center justify-center pl-6 pr-6'>
-                <div className=' text-blue-500 rounded-full text-sm px-2.5  border-blue-500 '> {environmentName == "dev" ? <> <div className='flex items-center gap-2'> <CodeXml className='h-4 w-4' /> Development  </div>  </> : "Staging" } </div>
+                <div className=' text-blue-500 rounded-full text-sm   border-blue-500 '> {environmentName == "dev" ? <> <div className='flex items-center gap-2'>  Development  </div>  </> : "Staging"} </div>
 
                 <div className='ml-auto flex gap-3'>
                     <button className=' text-neutral-900 border bg-[#e6f542] flex items-center gap-1 px-4.5 py-1 font-medium text-sm transition-colors duration-200 rounded-full cursor-pointer'> <div>Pause</div> </button>
@@ -56,7 +58,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
 
                         <div className=' border-neutral-800 text-neutral-100 flex flex-col gap-2'>
                             <div className='bg-neutral-800/40 rounded-md flex h-15 items-center pl-2 gap-9'>
-                                <Checkbox className='size-6 cursor-pointer' checked={triggers[0]?.enabled } />
+                                <Checkbox className='size-6 cursor-pointer' checked={triggers[0]?.enabled} />
                                 <div className='flex '>
                                     <div className=''> {triggers[0]?.metric} reaches</div>
                                     <div className='ml-25'> {triggers[0]?.threshold}% </div>
@@ -64,23 +66,27 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
                                 </div>
                             </div>
                             {/* <div className=" h-[0.5px] w-full bg-border" /> */}
-                            <div className='flex bg-neutral-800/40 rounded-md h-15 items-center pl-2 gap-9'>
-                                <Checkbox className='size-6 cursor-pointer' />
-                                <div className='flex '>
-                                    <div className=''> {triggers[1]?.metric} reaches</div>
-                                    <div className='ml-25'> {triggers[1]?.threshold || 0}ms </div>
-                                    <div className='ml-45'> within {triggers[1]?.timeWindow} minutes </div>
+                            {
+                                triggers.length >= 2 &&
+
+                                <div className='flex bg-neutral-800/40 rounded-md h-15 items-center pl-2 gap-9'>
+                                    <Checkbox className='size-6 cursor-pointer' checked={triggers[1]?.enabled} />
+                                    <div className='flex '>
+                                        <div className=''> {triggers[1]?.metric} reaches</div>
+                                        <div className='ml-25'> {triggers[1]?.threshold || 0}ms </div>
+                                        <div className='ml-45'> within {triggers[1]?.timeWindow} minutes </div>
+                                    </div>
                                 </div>
-                            </div>
+                            }
                             {/* <div className=" h-[0.5px] w-full bg-border" /> */}
-                            <div className='flex bg-neutral-800/40 rounded-md h-15 items-center pl-2 gap-9'>
+                            {/* <div className='flex bg-neutral-800/40 rounded-md h-15 items-center pl-2 gap-9'>
                                 <Checkbox className='size-6 cursor-pointer' />
                                 <div className='flex '>
                                     <div className=''> Traffic spikes upto </div>
                                     <div className='ml-18'> 10K requests </div>
                                     <div className='ml-37'> within 10 minutes </div>
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                 </div>
@@ -96,7 +102,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
                             <div className='ml-11 text-xs text-neutral-400 '> Instantly turn off feature flag </div>
                         </div>
                         <Separator className="bg-neutral-800" />
-                        <div className='mt-2 mb-6'>
+                        {/* <div className='mt-2 mb-6'>
                             <div className='flex items-center h-10 gap-3 '> <Switch className="cursor-pointer" checked={reducingRollout} onCheckedChange={() => setReducingRollout((prev) => !prev)} /> <div> Rollback </div> </div>
                             <div className=''>
                                 <Slider
@@ -112,7 +118,7 @@ const GuardrailDetails = ({environmentName, triggers, actions }: {
                         <div className='mt-3 flex flex-col gap-0'>
                             <div className='flex items-center h-6 gap-3'> <Switch className="cursor-pointer" /> <div> Send Notification </div> </div>
                             <div className='ml-11 text-xs text-neutral-400 '> Update audit trails to notify your team members </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </div>

@@ -203,11 +203,16 @@ export const updateGaurdrailsService = async (guardrail: {
 
   if (guardrail.updateTriggers) {
 
+    console.log("updating triggers...")
+
+    console.log("type:", typeof(guardrail.triggerEnabledValues.errorRate))
+
     await db.update(guardrailTriggers).set({
       enabled:
-        sql`CASE 
-      WHEN ${guardrailTriggers.metric} = "error rate" THEN ${guardrail.triggerEnabledValues.errorRate} 
-      WHEN ${guardrailTriggers.metric} = "latency" THEN ${guardrail.triggerEnabledValues.latency} 
+        sql <boolean> `CASE 
+      WHEN ${guardrailTriggers.metric} = 'error rate' THEN ${guardrail.triggerEnabledValues.errorRate}::boolean 
+      WHEN ${guardrailTriggers.metric} = 'latency' THEN ${guardrail.triggerEnabledValues.latency}::boolean
+      ELSE ${guardrailTriggers.enabled}::boolean
       END`
     })
       .where(and(
@@ -218,10 +223,13 @@ export const updateGaurdrailsService = async (guardrail: {
 
   if (guardrail.updateActions) {
 
+     console.log("updating actions...")
+
     await db.update(guardrailActions).set({
       enabled:
-        sql`CASE
-      WHEN ${guardrailActions.type} = "kill switch" THEN ${guardrail.actionEnabledValues.killSwitch} 
+        sql <boolean> `CASE
+      WHEN ${guardrailActions.type} = 'kill switch' THEN ${guardrail.actionEnabledValues.killSwitch}:: boolean 
+      ELSE ${guardrailActions.enabled}:: boolean
       END`
     })
       .where(and(

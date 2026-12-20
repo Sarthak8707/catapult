@@ -8,6 +8,7 @@ const FlagGuardrails = ({ flagID }: { flagID: number }) => {
     const [guardrails, setGuardrails] = useState<{
         environmentName: string,
         guardrails: {
+            guardrailID: number,
             guardrailName: string,
             guardrailStatus: string,
             triggers: {
@@ -62,6 +63,7 @@ const FlagGuardrails = ({ flagID }: { flagID: number }) => {
                             <>
                             {guardrail.triggers.length}
                             { guardrail.triggers.length > 0 && <GuardrailDetails 
+                            guardrailID={guardrail.guardrailID} 
                             environmentName={envGuardrail.environmentName}
                              triggers={guardrail.triggers} 
                              actions={guardrail.actions} />}

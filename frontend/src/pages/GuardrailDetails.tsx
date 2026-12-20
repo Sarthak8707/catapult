@@ -4,10 +4,21 @@ import { Switch } from '@/components/ui/switch'
 import React, { useState } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { CodeXml } from 'lucide-react'
+import axios from 'axios'
 
-const GuardrailDetails = ({ environmentName, triggers, actions }: {
+
+const transform = (word: string): string => {
+    if (word == "error rate") return "errorRate";
+    if (word == "latency") return "latency";
+    if (word == "kill switch") return "killSwitch";
+
+    return ""
+}
+
+const GuardrailDetails = ({ environmentName, triggers, actions, guardrailID }: {
 
     environmentName: string,
+    guardrailID: number,
 
     triggers: {
         metric: string,
@@ -23,8 +34,70 @@ const GuardrailDetails = ({ environmentName, triggers, actions }: {
     }[]
 }) => {
 
+    let obj = {};
+    let obj2 = {};
 
-    const [reducingRollout, setReducingRollout] = useState(true);
+    for (const trigger of triggers) {
+        obj = { ...obj, [transform(trigger.metric)]: trigger.enabled }
+    }
+
+    for (const action of actions) {
+        obj2 = { ...obj2, [transform(action.type)]: action.enabled }
+    }
+
+    // console.log("trigger enabled values", guardrailID, obj)
+
+
+    const [newGuardrail, setNewGuardrail] = useState<{
+
+        guardrailID: number,
+        updateTriggers: boolean,
+        triggerEnabledValues: {
+            errorRate?: boolean,
+            latency?: boolean
+        },
+
+        updateActions: boolean,
+        actionEnabledValues: {
+            killSwitch?: boolean
+        }
+
+    }>({
+        guardrailID: guardrailID,
+        updateTriggers: true,
+        triggerEnabledValues: obj,
+        updateActions: false,
+        actionEnabledValues: obj2
+    })
+
+    // console.log(" newGuardrail", (newGuardrail));
+
+    const handleCheck = (checked: boolean, type: string, name: string) => {
+
+        if (type == "trigger") {
+            setNewGuardrail((prev) => ({
+                ...prev,
+                triggerEnabledValues: {
+                    ...prev.triggerEnabledValues,
+                    [name]: checked
+                }
+            }))
+        }
+
+
+    }
+
+    const handleSubmit = async () => {
+        const response = await axios.put(`http://localhost:3000/guardrails/${guardrailID}`, {
+            "guardrail": newGuardrail
+        })
+        console.log("response.data", response.data)
+    }
+
+   // console.log("newchanged Value", newGuardrail);
+
+    //const 
+
     return (
         <div className=' border-neutral-800 py-5 bg-neutral-800/40 rounded-sm text-neutral-100 '>
             <div className='flex border-neutral-800 items-center justify-center pl-6 pr-6'>
@@ -35,7 +108,12 @@ const GuardrailDetails = ({ environmentName, triggers, actions }: {
                 </div>
             </div>
 
+            <div>
+                <button onClick={handleSubmit}>Submit</button>
+            </div>
+
             <div className=' h-100 py-5 px-7 flex border-neutral-800'>
+
                 <div className='w-180 pr-3 border-neutral-800 '>
                     <div>
                         <div className='text-xl font-medium'> Triggers </div>
@@ -58,7 +136,10 @@ const GuardrailDetails = ({ environmentName, triggers, actions }: {
 
                         <div className=' border-neutral-800 text-neutral-100 flex flex-col gap-2'>
                             <div className='bg-neutral-800/40 rounded-md flex h-15 items-center pl-2 gap-9'>
-                                <Checkbox className='size-6 cursor-pointer' checked={triggers[0]?.enabled} />
+                                <Checkbox className='size-6 cursor-pointer'
+                                    checked={newGuardrail.triggerEnabledValues.errorRate}
+                                    onCheckedChange={(checked) => handleCheck(checked === true, "trigger", "errorRate")}
+                                />
                                 <div className='flex '>
                                     <div className=''> {triggers[0]?.metric} reaches</div>
                                     <div className='ml-25'> {triggers[0]?.threshold}% </div>
@@ -70,7 +151,10 @@ const GuardrailDetails = ({ environmentName, triggers, actions }: {
                                 triggers.length >= 2 &&
 
                                 <div className='flex bg-neutral-800/40 rounded-md h-15 items-center pl-2 gap-9'>
-                                    <Checkbox className='size-6 cursor-pointer' checked={triggers[1]?.enabled} />
+                                    <Checkbox className='size-6 cursor-pointer'
+                                        checked={newGuardrail.triggerEnabledValues.latency}
+                                        onCheckedChange={(checked) => handleCheck(checked === true, "trigger", "latency")}
+                                    />
                                     <div className='flex '>
                                         <div className=''> {triggers[1]?.metric} reaches</div>
                                         <div className='ml-25'> {triggers[1]?.threshold || 0}ms </div>
@@ -98,7 +182,7 @@ const GuardrailDetails = ({ environmentName, triggers, actions }: {
                     <div className='text-neutral-400 text-sm mt-1'> Actions which will be executed. </div>
                     <div className='border text-sm bg-neutral-900 border-neutral-800 rounded-sm flex flex-col h-70 py-3 px-3 mt-5'>
                         <div className='mb-4 mt-1'>
-                            <div className='flex items-center h-6 gap-3'> <Switch className="cursor-pointer" checked={actions[0]?.enabled} /> <div> {actions[0]?.type} </div> </div>
+                            <div className='flex items-center h-6 gap-3'> <Switch className="cursor-pointer" checked={newGuardrail.actionEnabledValues.killSwitch} /> <div> {actions[0]?.type} </div> </div>
                             <div className='ml-11 text-xs text-neutral-400 '> Instantly turn off feature flag </div>
                         </div>
                         <Separator className="bg-neutral-800" />

@@ -27,6 +27,17 @@ async function main() {
 }
 
 
+function telemetryTest () {
 
+   console.log("Sending responses, wait...")
+   for(let i=0; i<300000000; i++) client.sendResponse("some-flag", "success");
 
-main();
+   for(let i=0; i<500; i++) client.sendResponse("some-flag", "failure");
+   console.log("Sent all responses, all OK");
+
+   console.log("Health is::", client.getHealthStatus("some-flag"))
+
+}
+
+//main();
+telemetryTest();

@@ -212,7 +212,7 @@ export const updateGaurdrailsService = async (guardrail: {
         sql <boolean> `CASE 
       WHEN ${guardrailTriggers.metric} = 'error rate' THEN ${guardrail.triggerEnabledValues.errorRate}::boolean 
       WHEN ${guardrailTriggers.metric} = 'latency' 
-      THEN COALESCE(${ null}::boolean, ${guardrailTriggers.enabled})
+      THEN COALESCE(${guardrail.triggerEnabledValues.latency ?? null}::boolean, ${guardrailTriggers.enabled})
       ELSE ${guardrailTriggers.enabled}::boolean
       END`
     })

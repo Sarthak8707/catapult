@@ -12,10 +12,10 @@ async function main() {
 
       //console.log(client.testSomething()) ;
 
-      const att = { age: 25, plan: "platinum", device: "android", usage: 10};
+      const att = { age: 25, plan: "platinum", device: "android", something: "good"};
 
       {
-         console.log("test results:", client.evaluate("f2", { userId: 414, attributes: att }));
+         console.log("test results:", client.evaluate("flag-4", { userId: 414, attributes: att }));
       }
 
       //console.log("data:::::", client.isEnabled("greeting", "dev"));
@@ -25,5 +25,8 @@ async function main() {
    }
 
 }
+
+
+
 
 main();

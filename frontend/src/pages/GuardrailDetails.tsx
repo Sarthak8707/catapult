@@ -87,14 +87,18 @@ const GuardrailDetails = ({ environmentName, triggers, actions, guardrailID }: {
 
     }
 
+    const [saving, setSaving] = useState(false);
+
     const handleSubmit = async () => {
+        setSaving(true);
         const response = await axios.put(`http://localhost:3000/guardrails/${guardrailID}`, {
             "guardrail": newGuardrail
         })
+        setSaving(false);
         console.log("response.data", response.data)
     }
 
-   // console.log("newchanged Value", newGuardrail);
+    // console.log("newchanged Value", newGuardrail);
 
     //const 
 
@@ -104,13 +108,11 @@ const GuardrailDetails = ({ environmentName, triggers, actions, guardrailID }: {
                 <div className=' text-blue-500 rounded-full text-sm   border-blue-500 '> {environmentName == "dev" ? <> <div className='flex items-center gap-2'>  Development  </div>  </> : "Staging"} </div>
 
                 <div className='ml-auto flex gap-3'>
-                    <button className=' text-neutral-900 border bg-[#e6f542] flex items-center gap-1 px-4.5 py-1 font-medium text-sm transition-colors duration-200 rounded-full cursor-pointer'> <div>Pause</div> </button>
+                    <button className='  border border-[#e6f542] text-[#e6f542] flex items-center gap-1 px-4.5 py-1  text-sm transition-colors duration-200 rounded-full cursor-pointer'> <div>Pause</div> </button>
                 </div>
             </div>
 
-            <div>
-                <button onClick={handleSubmit}>Submit</button>
-            </div>
+            
 
             <div className=' h-100 py-5 px-7 flex border-neutral-800'>
 
@@ -207,7 +209,27 @@ const GuardrailDetails = ({ environmentName, triggers, actions, guardrailID }: {
                 </div>
             </div>
 
+            <div className=' h-8 flex'>
+                {
+                (JSON.stringify(newGuardrail) !== JSON.stringify({
+                    guardrailID: guardrailID,
+                    updateTriggers: true,
+                    triggerEnabledValues: obj,
+                    updateActions: false,
+                    actionEnabledValues: obj2
+                })) && <div className='flex gap-2 ml-auto mr-8'>
 
+                    <button className='rounded-full text-neutral-400 border border-neutral-800 text-sm px-3 py-1 cursor-pointer disabled:cursor-not-allowed' 
+                     onClick={handleSubmit} 
+                     >Cancel</button>
+
+                    <button className='rounded-full bg-neutral-100 text-neutral-900 text-sm px-3  py-1 cursor-pointer disabled:cursor-not-allowed' 
+                     onClick={handleSubmit} 
+                     disabled={saving}
+                     >Save</button>
+                </div>
+            }
+            </div>
 
 
         </div>

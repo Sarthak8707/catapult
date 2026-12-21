@@ -16,7 +16,7 @@ export const fetchFlags = async (): Promise<any> => {
     
     const res = await fetch(`http://localhost:3000/sdk/projects/2`, {
         headers: {
-            Authorization: "Bearer 1af361e8daff13d6"
+            Authorization: "Bearer 691a067f4fe5b2a0"
         }
     });
            

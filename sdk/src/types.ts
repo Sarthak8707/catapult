@@ -90,17 +90,11 @@ export type Variant = {
 }
 
 
+/////------Guardrails  Data------/////
 
-// export type Rule__ = {
-//     conditions: Condition[],
-//     rolloutPercentage: number,
-//     variant: Variant
-// }
-
-// export type Condition = {
-//     attribute: string,
-//     values: any,
-//     operator: "equals" | "more than" | "less than"
-// }
-
+export type ErrorData = {
+    flagKey: string,
+    success: number,
+    failure: number
+}
 

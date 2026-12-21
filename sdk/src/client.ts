@@ -1,4 +1,4 @@
-import { FlagCache } from "./cache";
+import { FlagCache, TelemetryData } from "./cache";
 import { evaluateFlag } from "./evaluator/flagEvaluator";
 import { fetchFlags } from "./fetcher";
 import { Context, Flag } from "./types";
@@ -6,6 +6,7 @@ import { Context, Flag } from "./types";
 
 export class FlagClient {
     private cache = new FlagCache();
+    private telemetry = new TelemetryData();
     private baseUrl = "http://localhost:3000";
     private sdkKey: string
 
@@ -17,6 +18,7 @@ export class FlagClient {
     async init () {
         //const data = await fetchFlags(this.baseUrl, this.sdkKey);
         const data = await fetchFlags();
+        console.log("data", data.length);
         this.cache.setFlags(data);
     }
 
@@ -55,6 +57,19 @@ export class FlagClient {
         
         return evaluateFlag(flagKey, "dev", flag, context);
     }
+
+
+    // Send responses to sdk
+    sendResponse(flagKey: string, response: "success" | "failure"): void {
+        this.telemetry.update(flagKey, response);
+    }
+
+    // Get Success and Failure count
+    getHealthStatus(flagKey: string): {success: number, failure: number}  {
+        const d = this.telemetry.getData(flagKey); 
+        return d || {success: 0, failure: 0};
+    }
+
 
     
 }

@@ -98,7 +98,7 @@ const SlideBar = () => {
 
           <div className="flex flex-col gap-1 mb-1 mt-1.5 pl-4 pr-3">
 
-            <div className="rounded-xs border border-[#e6f542]">
+            <div className="rounded-xs border border-neutral-800">
 
               <Link to="/connect">
 

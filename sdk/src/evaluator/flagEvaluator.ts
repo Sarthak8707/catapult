@@ -26,6 +26,8 @@ export function evaluateFlag(flagKey: string, env: string, flag: Flag, context: 
 
      // Only when flag is on, then evaluate rules
 
+    // console.log("rules", selectedEnv.rules[0].conditions.conditions);
+
   for (const rule of selectedEnv.rules || []) {
 
     if (matchRule(rule, context)) {

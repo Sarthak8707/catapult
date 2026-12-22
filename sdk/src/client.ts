@@ -1,4 +1,5 @@
-import { FlagCache, TelemetryData } from "./cache";
+import { FlagCache } from "./cache";
+import { TelemetryData } from "./telemetry"
 import { evaluateFlag } from "./evaluator/flagEvaluator";
 import { fetchFlags } from "./fetcher";
 import { Context, Flag } from "./types";

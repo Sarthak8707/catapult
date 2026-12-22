@@ -4,9 +4,7 @@ import { reportEventsService } from "../services/events.service";
 export const reportEventsController = async (req: Request, res: Response, next: NextFunction) => {
 
     try{
-        const {key, flagEnvironmentID, eventType, service} = req.body;
-        const data = await reportEventsService(key, flagEnvironmentID, eventType, service);
-        res.status(202).json(data);
+        const {projectID} = req.body;
     }
     catch(err){
         next(err);

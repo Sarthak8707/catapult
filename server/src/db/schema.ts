@@ -253,7 +253,7 @@ export const ruleSegments = pgTable("rule_segments", {
 export const events = pgTable("events", {
     id: serial("id").primaryKey(),
 
-    key: text("key"),
+    
 
     flagEnvironmentID: integer("flag_environment_id").references(() => environmentFlagConfig.id, {
         onDelete: "no action", onUpdate: "cascade"

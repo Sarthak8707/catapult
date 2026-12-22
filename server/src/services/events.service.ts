@@ -6,7 +6,7 @@ export const reportEventsService = async (key: string, flagEnvironmentID: number
 
     // write every event to DB
 
-    const data = await db.insert(events).values({key, flagEnvironmentID, eventType, service});
+    
 
     // automate action 
 

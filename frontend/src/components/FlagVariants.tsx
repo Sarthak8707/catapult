@@ -34,7 +34,7 @@ const FlagVariants = ({ variants, flagID }: { variants: variantsType, flagID: nu
 
 
                             <div className='border flex border-neutral-800 rounded-sm h-50'>
-                                <div className='pt-4 px-4 text-foreground'> <div className=' bg-gray-200 h-6 rounded-full w-6 flex items-center justify-center'> {idx + 1} </div> </div>
+                                <div className='pt-4 px-4 text-foreground'> <div className=' bg-neutral-800 text-neutral-400 h-6 rounded-full w-6 flex items-center justify-center'> {idx + 1} </div> </div>
                                 <div>
                                     <div className='mt-5 font-md text-sm text-muted-foreground ml-5 flex gap-5'>
                                         <div className='w-60 text-neutral-400'> Variant Name </div> <div className='text-neutral-100'> {variant.variantName} </div>

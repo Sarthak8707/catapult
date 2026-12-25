@@ -1,12 +1,101 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "../db/client"
-import {  environmentFlagConfig, events, guardrailActions, guardrails, guardrailTriggers } from "../db/schema"
+import { environmentFlagConfig, events, guardrailActions, guardrails, guardrailTriggers } from "../db/schema"
 
-export const reportEventsService = async (key: string, flagEnvironmentID: number, eventType: string, service: string) => {
+type EventData = {
+    projectID: number,
+    environments: Map<string, {
+        flagKey: string,
+        metric: string,
+
+        success?: number,
+        failure?: number,
+
+        latency?: number,
+
+        requests?: number
+    }[]>
+}
+
+export const reportEventsService = async (eventData: EventData) => {
 
     // write every event to DB
 
-    
+    const rows: {
+
+        projectID: number,
+        environment: string,
+        flagKey: string,
+        metric: string,
+        value: number
+
+    }[] = []
+
+    for (const [environment, envData] of eventData.environments) {
+
+        // traversing across environments
+        for (const event of envData) {
+
+
+            const metrics = [
+                ["success", event.success],
+                ["failure", event.failure],
+                ["latency", event.latency],
+                ["requests", event.requests],
+            ]
+
+            for (const [metric, value] of metrics) {
+                if (value !== undefined) {
+                    rows.push({
+                        projectID: eventData.projectID,
+                        environment: environment,
+                        flagKey: event.flagKey,
+                        metric: String(metric),
+                        value: Number(value)
+                    })
+                }
+            }
+        }
+    }
+
+    // sql query
+
+    await db.execute(sql`
+
+        INSERT INTO events (
+        flag_environment_id,
+        metric,
+        value
+        )
+
+        SELECT efc.id, incoming.metric, incoming.value 
+
+        FROM (
+            VALUES ${sql.join(
+        rows.map(row => sql`(
+                    ${row.projectID},
+                    ${row.environment},
+                    ${row.flagKey},
+                    ${row.metric},
+                    ${row.value}
+                )`),
+        sql`, `
+    )}
+        ) AS incoming (
+            project_id, environment, flag_key, metric, value
+        )
+
+        JOIN flags f 
+        ON f.flag_key = incoming.flag_key 
+        AND f.project_id = incoming.project_id 
+
+        JOIN environment_flag_config efc 
+        ON efc.flag_id = f.id 
+        AND efc.environment = incoming.environment
+
+        `)
+
+
 
     // automate action 
 
@@ -26,13 +115,13 @@ export const automateActions = async (flagEnvironmentID: number, guardrailName: 
 
     let failed = 0;
 
-    for(const event of totalEvents){
-        if(event.value == "failed") failed++;
+    for (const event of totalEvents) {
+        if (event.value == "failed") failed++;
     }
 
     let per = 0;
 
-    if(totalEvents.length != 0) { per = (failed*100)/(totalEvents.length); }  
+    if (totalEvents.length != 0) { per = (failed * 100) / (totalEvents.length); }
 
     const [g] = await db.select().from(guardrails).where(and(
         eq(guardrails.envFlagConfigID, flagEnvironmentID),
@@ -46,14 +135,14 @@ export const automateActions = async (flagEnvironmentID: number, guardrailName: 
 
     const threshold = data[0].threshold;
 
-    if(per >= threshold) {
+    if (per >= threshold) {
 
         // perform actions 
         const actions = await db.select().from(guardrailActions).where(and(
             eq(guardrailActions.guardrailID, g.id)
         ))
 
-        for(const action of actions){
+        for (const action of actions) {
             performAction(action.guardrailID, action.type);
         }
     }
@@ -63,8 +152,8 @@ const performAction = async (guardrailID: number, action: string) => {
 
     const [fc] = await db.select().from(guardrails).where(eq(guardrails.id, guardrailID));
 
-    if(action === "kill switch"){
-        await db.update(environmentFlagConfig).set({enabled: false}).where(eq(environmentFlagConfig.id, fc.envFlagConfigID));
+    if (action === "kill switch") {
+        await db.update(environmentFlagConfig).set({ enabled: false }).where(eq(environmentFlagConfig.id, fc.envFlagConfigID));
     }
 
 }

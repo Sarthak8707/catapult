@@ -4,7 +4,7 @@ import { reportEventsService } from "../services/events.service";
 export const reportEventsController = async (req: Request, res: Response, next: NextFunction) => {
 
     try{
-        const {projectID} = req.body;
+        const {eventData} = req.body;
     }
     catch(err){
         next(err);

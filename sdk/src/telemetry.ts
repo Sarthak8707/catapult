@@ -1,9 +1,17 @@
 
 export class TelemetryData {
 
-    private telemetryData = new Map<string, { success: number, failure: number }>();
+    
+    //  Map<environment, Map<flagKey, {
+    //     success: number,
+    //     failure: number,
+    //     requests: number
+    //  }
+     
+    
+    private telemetryData = new Map<string,  { success: number, failure: number }>();
 
-    update(flagKey: string, response: "success" | "failure"): void {
+    update(flagKey: string, response: "success" | "failure", environment: string): void {
 
         // Update success
         
@@ -46,5 +54,9 @@ export class TelemetryData {
     getData(flagKey: string){
 
         return this.telemetryData.get(flagKey);
+    }
+
+    getFullTelemetryData(){
+        return this.telemetryData;
     }
 }

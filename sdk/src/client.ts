@@ -62,12 +62,12 @@ export class FlagClient {
 
     // Send responses to sdk
     sendResponse(flagKey: string, response: "success" | "failure"): void {
-        this.telemetry.update(flagKey, response);
+        this.telemetry.update(flagKey, response, "dev");
     }
 
     // Get Success and Failure count
     getHealthStatus(flagKey: string): { success: number, failure: number } {
-        const d = this.telemetry.getData(flagKey);
+        const d = this.telemetry.getData(flagKey, "dev");
         return d || { success: 0, failure: 0 };
     }
 

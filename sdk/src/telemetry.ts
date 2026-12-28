@@ -13,7 +13,7 @@ export class TelemetryData {
 
     update(flagKey: string, response: "success" | "failure", environment: string): void {
 
-        const env = this.telemetryData.get(environment);
+        let env = this.telemetryData.get(environment);
 
 
         // Creating environment for the first time
@@ -21,6 +21,7 @@ export class TelemetryData {
         if(env === undefined){
 
             this.telemetryData.set(environment, new Map<string, {success: number, failure: number}>());
+            env = this.telemetryData.get(environment);
         }
 
         

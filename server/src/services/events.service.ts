@@ -4,10 +4,9 @@ import { environmentFlagConfig, events, guardrailActions, guardrails, guardrailT
 
 type EventData = {
     projectID: number,
-    environments: Map<string, {
+    environments: Record<string, {
         flagKey: string,
-        metric: string,
-
+       
         success?: number,
         failure?: number,
 
@@ -21,6 +20,8 @@ export const reportEventsService = async (eventData: EventData) => {
 
     // write every event to DB
 
+    //console.log("eventData::", eventData.environments.dev)
+
     const rows: {
 
         projectID: number,
@@ -29,9 +30,9 @@ export const reportEventsService = async (eventData: EventData) => {
         metric: string,
         value: number
 
-    }[] = []
+    } [] = []
 
-    for (const [environment, envData] of eventData.environments) {
+    for (const [environment, envData] of Object.entries(eventData.environments)) {
 
         // traversing across environments
         for (const event of envData) {
@@ -57,6 +58,8 @@ export const reportEventsService = async (eventData: EventData) => {
             }
         }
     }
+
+    console.log("rows:::", rows);
 
     // sql query
 
@@ -86,14 +89,16 @@ export const reportEventsService = async (eventData: EventData) => {
         )
 
         JOIN flags f 
-        ON f.flag_key = incoming.flag_key 
-        AND f.project_id = incoming.project_id 
+        ON f.key = incoming.flag_key 
+        AND f.project_id = CAST(incoming.project_id AS INT)
 
         JOIN environment_flag_config efc 
         ON efc.flag_id = f.id 
         AND efc.environment = incoming.environment
 
         `)
+
+        return
 
 
 

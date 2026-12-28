@@ -30,12 +30,15 @@ async function main() {
 function telemetryTest () {
 
    console.log("Sending responses, wait...")
-   for(let i=0; i<30000; i++) client.sendResponse("greeting", "success");
+   for(let i=0; i<30000; i++) client.sendResponse("greeting", "success", "dev");
 
-   for(let i=0; i<800; i++) client.sendResponse("greeting", "failure");
+   for(let i=0; i<30000; i++) client.sendResponse("f3", "success", "dev");
+   for(let i=0; i<20000; i++) client.sendResponse("f3", "success", "stag");
+
+   for(let i=0; i<800; i++) client.sendResponse("greeting", "failure", "dev");
    console.log("Sent all responses, all OK");
 
-   console.log("Health is::", client.getHealthStatus("greeting"));
+   console.log("Health is::", client.getHealthStatus("greeting", "dev"));
    client.sendTelemetryToServer();
 }
 

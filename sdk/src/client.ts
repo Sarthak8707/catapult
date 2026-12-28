@@ -61,27 +61,65 @@ export class FlagClient {
 
 
     // Send responses to sdk
-    sendResponse(flagKey: string, response: "success" | "failure"): void {
-        this.telemetry.update(flagKey, response, "dev");
+    sendResponse(flagKey: string, response: "success" | "failure", environment: string): void {
+        
+        this.telemetry.update(flagKey, response, environment);
     }
+
 
     // Get Success and Failure count
-    getHealthStatus(flagKey: string): { success: number, failure: number } {
-        const d = this.telemetry.getData(flagKey, "dev");
+    getHealthStatus(flagKey: string, environment: string): { success: number, failure: number } {
+        
+        const d = this.telemetry.getData(flagKey, environment);
+        
         return d || { success: 0, failure: 0 };
+
     }
 
-    async sendTelemetryToServer() {
-        const data = Object.fromEntries(this.telemetry.getFullTelemetryData());
-        console.log("Telemetry data to be sent::", data);
+
+    // Send data to backend server
+     async sendTelemetryToServer() {
+       
+        const data = this.telemetry.getFullTelemetryData();
+
+        const da = Object.fromEntries(
+            [...data].map(([e, f]) => [
+                e, Object.fromEntries(f)
+            ])
+        )
+
+        let cleanedData : {
+            dev?: { flagKey: string, success?: number, failure?: number }[],
+            stag?: { flagKey: string, success?: number, failure?: number }[]
+        } = {}
+
+        for(const [key, val] of Object.entries(da)){
+            
+            let arr: { flagKey: string, success: number, failure: number }[] = [];
+            
+            for(const [k, v] of Object.entries(val)){
+              
+                arr.push({flagKey: k, success: v.success, failure: v.failure});
+            }
+
+            cleanedData = {...cleanedData, [key]: arr}
+            
+        }
+
+        console.log("Telemetry data to be sent::", cleanedData);
 
         const response = await fetch("http://localhost:3000/events", {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ eventData: data })
+            body: JSON.stringify({ eventData: {
+                projectID: 2,
+                environments: cleanedData
+            } })
         });
+
+        console.log("response", await response.json());
 
     }
 

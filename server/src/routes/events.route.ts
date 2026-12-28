@@ -6,7 +6,7 @@ const router = express.Router();
 
 // Stream events
 
-router.post("/", reportEventsController);
+router.put("/", reportEventsController);
 
 
 

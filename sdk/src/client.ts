@@ -6,6 +6,7 @@ import { Context, Flag } from "./types";
 
 
 export class FlagClient {
+    
     private cache = new FlagCache();
     private telemetry = new TelemetryData();
     private baseUrl = "http://localhost:3000";

@@ -1,4 +1,4 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "../db/client"
 import { environmentFlagConfig, events, guardrailActions, guardrails, guardrailTriggers } from "../db/schema"
 
@@ -6,7 +6,7 @@ type EventData = {
     projectID: number,
     environments: Record<string, {
         flagKey: string,
-       
+
         success?: number,
         failure?: number,
 
@@ -30,7 +30,7 @@ export const reportEventsService = async (eventData: EventData) => {
         metric: string,
         value: number
 
-    } [] = []
+    }[] = []
 
     for (const [environment, envData] of Object.entries(eventData.environments)) {
 
@@ -98,7 +98,7 @@ export const reportEventsService = async (eventData: EventData) => {
 
         `)
 
-        return
+    return
 
 
 
@@ -107,6 +107,112 @@ export const reportEventsService = async (eventData: EventData) => {
 
 
 }
+
+
+
+// do guardrail check
+
+export const evaluateGuardrails = async () => {
+
+    // STEP 1: Fetch active triggers
+
+    const triggers = await db
+        .select({
+            envFlagConfigID: guardrails.envFlagConfigID,
+            threshold: guardrailTriggers.threshold,
+        })
+        .from(guardrails)
+        .innerJoin(
+            guardrailTriggers,
+            eq(guardrailTriggers.guardrailID, guardrails.id)
+        )
+        .where(
+            and(
+                eq(guardrails.status, "active"),
+                eq(guardrailTriggers.enabled, true),
+                eq(guardrailTriggers.metric, "error rate")
+            )
+        );
+
+    if (triggers.length === 0) return;
+
+
+    // STEP 2: Fetch aggregated event statistics
+
+    const envIDs = [
+        ...new Set(triggers.map(t => t.envFlagConfigID))
+    ];
+
+    const eventStats = await db
+        .select({
+            flagEnvironmentID: events.flagEnvironmentID,
+
+            failures: sql<number>`
+        COALESCE(
+          SUM(${events.value}::numeric)
+          FILTER (WHERE ${events.metric} = 'failure'),
+          0
+        )
+      `,
+
+            totalRequests: sql<number>`
+        COALESCE(
+          SUM(${events.value}::numeric)
+          FILTER (WHERE ${events.metric} IN ('success', 'failure')),
+          0
+        )
+      `,
+        })
+        .from(events)
+        .where(inArray(events.flagEnvironmentID, envIDs))
+        .groupBy(events.flagEnvironmentID);
+
+
+    // STEP 3: Identify configurations to disable
+
+    const triggeredFlagIDs: number[] = [];
+
+    for (const trigger of triggers) {
+
+        const stats = eventStats.find(
+            e => e.flagEnvironmentID === trigger.envFlagConfigID
+        );
+
+        if (!stats || Number(stats.totalRequests) === 0) {
+            continue;
+        }
+
+        const failureRate =
+            (Number(stats.failures) / Number(stats.totalRequests)) * 100;
+
+        if (failureRate > trigger.threshold) {
+            triggeredFlagIDs.push(trigger.envFlagConfigID);
+        }
+    }
+
+
+    // STEP 4: Disable configurations
+
+    const uniqueIDs = [...new Set(triggeredFlagIDs)];
+
+    if (uniqueIDs.length > 0) {
+        await db
+            .update(environmentFlagConfig)
+            .set({
+                enabled: false,
+                updatedAt: new Date(),
+            })
+            .where(
+                inArray(environmentFlagConfig.id, uniqueIDs)
+            );
+    }
+
+    return uniqueIDs;
+}
+
+
+
+
 // to check against a given metric and trigger action
 
 export const automateActions = async (flagEnvironmentID: number, guardrailName: string, metric: string,) => {
@@ -152,6 +258,8 @@ export const automateActions = async (flagEnvironmentID: number, guardrailName: 
         }
     }
 }
+
+
 
 const performAction = async (guardrailID: number, action: string) => {
 
